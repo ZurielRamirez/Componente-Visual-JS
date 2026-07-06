@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>x Componentes visuales reutilizables</title>
+<link rel="stylesheet" href="css/componente.css">
+<style>
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #222222;
+    margin: 0;
+    padding: 20px;
+  }
+  header {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+  header h1 {
+    margin-bottom: 5px;
+  }
+  main {
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  section {
+    margin-bottom: 50px;
+  }
+  section h2 {
+    border-bottom: 2px solid #333333;
+    padding-bottom: 6px;
+  }
+  .uik-btn {
+    background: #333333;
+    color: #ffffff;
+    border: none;
+    padding: 10px 16px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    margin-right: 10px;
+    margin-bottom: 8px;
+  }
+  .uik-btn:hover {
+    background: #555555;
+  }
+  code {
+    background: #f0f0f0;
+    padding: 2px 5px;
+  }
+  footer {
+    text-align: center;
+    padding: 20px;
+    color: #777777;
+    font-size: 0.85rem;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>UIKit.js</h1>
+  <p>Libreria de componentes visuales interactivos: modal, tooltip y carrusel.</p>
+</header>
+
+<main>
+
+  <section id="demo-modal">
+    <h2>1. Modal</h2>
+    <p>Ventana emergente reutilizable. Se crea llamando a <code>UIKit.Modal.crear()</code> con distinto titulo y contenido cada vez.</p>
+    <button class="uik-btn" id="btn-modal-1">Abrir modal de bienvenida</button>
+    <button class="uik-btn" id="btn-modal-2">Abrir modal de contacto</button>
+  </section>
+
+  <section id="demo-tooltip">
+    <h2>2. Tooltip</h2>
+    <p>Ayuda contextual que aparece al pasar el mouse. Se aplica con <code>UIKit.Tooltip.aplicar(elemento, texto)</code>.</p>
+    <button class="uik-btn" id="tip-guardar">Guardar</button>
+    <button class="uik-btn" id="tip-eliminar">Eliminar</button>
+    <button class="uik-btn" id="tip-compartir">Compartir</button>
+  </section>
+
+  <section id="demo-carousel">
+    <h2>3. Carrusel</h2>
+    <p>Carrusel de imagenes con flechas, puntos de navegacion y autoplay opcional. Se crea con <code>UIKit.Carousel.crear(contenedor, imagenes, opciones)</code>.</p>
+    <div id="mi-carrusel"></div>
+  </section>
+
+</main>
+
+<footer>
+  Proyecto academico - Libreria de componentes visuales reutilizables (UIKit.js)
+</footer>
+
+<script src="js/componente.js"></script>
+<script>
+  // ---------- MODAL ----------
+  const modalBienvenida = UIKit.Modal.crear({
+    titulo: 'Bienvenido',
+    contenido: '<p>Este es un modal generado dinamicamente por UIKit.js. Puedes reutilizar este mismo componente con cualquier titulo y contenido HTML.</p>'
+  });
+
+  const modalContacto = UIKit.Modal.crear({
+    titulo: 'Contacto',
+    contenido: '<p>Escribenos y te respondemos pronto:</p><p><strong>Email:</strong> contacto@ejemplo.com<br><strong>Telefono:</strong> +52 55 0000 0000</p>'
+  });
+
+  document.getElementById('btn-modal-1').addEventListener('click', modalBienvenida.abrir);
+  document.getElementById('btn-modal-2').addEventListener('click', modalContacto.abrir);
+
+  // ---------- TOOLTIP ----------
+  UIKit.Tooltip.aplicar(document.getElementById('tip-guardar'), 'Guarda los cambios actuales');
+  UIKit.Tooltip.aplicar(document.getElementById('tip-eliminar'), 'Esta accion no se puede deshacer');
+  UIKit.Tooltip.aplicar(document.getElementById('tip-compartir'), 'Copia el enlace al portapapeles');
+
+  // ---------- CARRUSEL ----------
+  UIKit.Carousel.crear('#mi-carrusel', [
+    { src: 'img/slide1.svg', alt: 'Montanas al atardecer', caption: 'Montanas al atardecer' },
+    { src: 'img/slide2.svg', alt: 'Costa al mediodia', caption: 'Costa al mediodia' },
+    { src: 'img/slide3.svg', alt: 'Desierto al amanecer', caption: 'Desierto al amanecer' }
+  ], { autoplay: true, intervalo: 4500 });
+</script>
+
+</body>
+</html>
